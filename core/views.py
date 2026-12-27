@@ -1,4 +1,7 @@
 import json
+import os
+import threading
+import urllib.request
 
 from django.conf import settings
 from django.contrib import messages
@@ -21,6 +24,57 @@ from .content import (
 from .forms import ConsultationForm, ContactForm
 from .models import AfterHoursCallLog
 from .voice_ai import generate_receptionist_reply
+
+
+def _send_via_brevo(subject, body, recipient_list):
+    """Send via Brevo HTTPS API (port 443) so Render Free never blocks outbound email."""
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    if not api_key:
+        return False
+
+    payload = {
+        "sender": {
+            "name": settings.SITE_NAME,
+            "email": settings.DEFAULT_FROM_EMAIL,
+        },
+        "to": [{"email": addr} for addr in recipient_list if addr],
+        "subject": subject,
+        "textContent": body,
+    }
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return 200 <= resp.status < 300
+    except Exception:
+        return False
+
+
+def _send_email_async(subject, body, recipient_list):
+    """Send email in a background thread so slow/blocked SMTP never causes a 500 timeout."""
+    def _worker():
+        try:
+            if _send_via_brevo(subject, body, recipient_list):
+                return
+            send_mail(
+                subject=subject,
+                message=body,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=recipient_list,
+                fail_silently=True,
+            )
+        except Exception:
+            pass
+
+    threading.Thread(target=_worker, daemon=True).start()
 
 
 def _send_client_confirmation(recipient_email, recipient_name, business_name="", enquiry_type="enquiry"):
@@ -46,13 +100,7 @@ def _send_client_confirmation(recipient_email, recipient_name, business_name="",
         f"{settings.SITE_TAGLINE}\n"
         f"{settings.SITE_EMAIL}\n"
     )
-    send_mail(
-        subject=subject,
-        message=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[recipient_email],
-        fail_silently=True,
-    )
+    _send_email_async(subject, body, [recipient_email])
 
 
 def _notify_consultation(instance):
@@ -68,13 +116,7 @@ def _notify_consultation(instance):
         f"Package Interest: {instance.get_preferred_package_display()}\n\n"
         f"Support Requirements:\n{instance.support_requirements}\n"
     )
-    send_mail(
-        subject=subject,
-        message=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[settings.NOTIFICATION_EMAIL],
-        fail_silently=True,
-    )
+    _send_email_async(subject, body, [settings.NOTIFICATION_EMAIL])
 
 
 def _notify_contact(instance):
@@ -87,13 +129,7 @@ def _notify_contact(instance):
         f"Phone: {instance.phone or 'Not specified'}\n\n"
         f"Message:\n{instance.message}\n"
     )
-    send_mail(
-        subject=subject,
-        message=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[settings.NOTIFICATION_EMAIL],
-        fail_silently=True,
-    )
+    _send_email_async(subject, body, [settings.NOTIFICATION_EMAIL])
 
 
 def home(request):
@@ -264,9 +300,9 @@ def voice_receptionist_log(request):
         transcript=transcript,
     )
 
-    send_mail(
+    _send_email_async(
         subject=f"[AppointBridge] AI After-Hours Call — {business_name or caller_name or 'New Caller'}",
-        message=(
+        body=(
             f"New after-hours AI voice receptionist call saved.\n\n"
             f"Caller: {caller_name or 'Not provided'}\n"
             f"Business: {business_name or 'Not provided'}\n"
@@ -275,9 +311,7 @@ def voice_receptionist_log(request):
             f"Summary: {summary}\n\n"
             f"Transcript:\n{transcript}\n"
         ),
-        from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[settings.NOTIFICATION_EMAIL],
-        fail_silently=True,
     )
 
     if email:
