@@ -314,7 +314,11 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
       if (!resp.ok) throw new Error("Failed");
-      saveStatus.textContent = "Saved! Our team will follow up tomorrow morning.";
+      const confirmationMsg =
+        "Thank you for contacting AppointBridge. We have received your details and our team will contact you soon.";
+      saveStatus.textContent = confirmationMsg;
+      appendMessage("assistant", confirmationMsg);
+      speak(confirmationMsg);
       saveForm.reset();
     } catch {
       saveStatus.textContent =
