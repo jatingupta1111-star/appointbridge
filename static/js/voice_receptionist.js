@@ -1,4 +1,4 @@
-/* AppointBridge — After-Hours AI Voice Receptionist ("Clara")
+/* AppointBridge — After-Hours AI Assistant
    Uses native Web Speech API (SpeechRecognition + SpeechSynthesis)
    with full text fallback and Django backend persistence. */
 
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusEl = document.getElementById("voice-ai-status");
 
   const greeting =
-    "Hello, thank you for calling AppointBridge after-hours support! I am Clara, your AI voice receptionist. You can tap the microphone to speak with me, or type below. How can I help your salon or spa today?";
+    "Hello, thank you for calling AppointBridge after-hours support! I am your AI assistant. You can tap the microphone to speak with me, or type below. How can I help your salon or spa today?";
 
   const history = [];
   let isOpen = false;
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (voice) utter.voice = voice;
     utter.rate = 0.98;
     utter.pitch = 1.02;
-    utter.onstart = () => setStatus("Clara is speaking...", "speaking");
+    utter.onstart = () => setStatus("AI Assistant is speaking...", "speaking");
     utter.onend = () => setStatus("Ready — tap mic or type", "idle");
     utter.onerror = () => setStatus("Ready — tap mic or type", "idle");
     window.speechSynthesis.speak(utter);
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const clean = text.trim();
     if (!clean) return;
     appendMessage("user", clean);
-    setStatus("Clara is thinking...", "thinking");
+    setStatus("AI Assistant is thinking...", "thinking");
 
     try {
       const resp = await fetch("/api/voice-receptionist/", {
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     saveStatus.textContent = "Saving summary...";
     const transcriptText = history
-      .map((m) => `${m.role === "assistant" ? "Clara (AI)" : "Caller"}: ${m.text}`)
+      .map((m) => `${m.role === "assistant" ? "AI Assistant" : "Caller"}: ${m.text}`)
       .join("\n");
 
     const payload = {
