@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 SYSTEM_PROMPT = (
-    "You are Clara, the warm, poised after-hours AI voice receptionist for AppointBridge, "
+    "You are the warm, poised after-hours AI assistant for AppointBridge, "
     "a remote receptionist and appointment management agency serving salons and spas across "
     "the United States (remotely operated from India). Keep replies concise (1 to 3 short spoken "
     "sentences, no markdown, no bullet symbols) because your reply will be read aloud by voice. "
@@ -124,8 +124,8 @@ def _rule_based_reply(message: str) -> str:
         )
     if any(k in text for k in ["hello", "hi", "hey", "good evening", "good morning", "good afternoon"]):
         return (
-            "Hello, thank you for calling AppointBridge after-hours support! I am Clara, your AI "
-            "voice receptionist. How can I help your salon or spa today—services, pricing, booking "
+            "Hello, thank you for calling AppointBridge after-hours support! I am your AI "
+            "assistant. How can I help your salon or spa today—services, pricing, booking "
             "software, or scheduling a free consultation?"
         )
     if any(k in text for k in ["thank", "bye", "goodbye", "that's all", "thats all"]):
