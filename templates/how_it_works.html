@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}How It Works — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">How It Works</span>
+    <h1>Simple Setup. Professional Support.</h1>
+    <p class="lead">
+      A structured, transparent five-step onboarding journey designed to get your remote receptionist aligned with your salon's procedures without disrupting daily operations.
+    </p>
+  </div>
+</section>
+
+<section class="section section-charcoal">
+  <div class="container">
+    <div class="steps-grid">
+      {% for step in process_steps %}
+      <div class="step-card reveal">
+        <div class="step-number">{{ step.number }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container split-grid">
+    <div class="reveal">
+      <span class="eyebrow">Before We Go Live</span>
+      <h2>What We Align Together During Onboarding.</h2>
+      <div class="divider"></div>
+      <ul class="problem-list">
+        <li class="problem-item"><span class="problem-index">01</span><span>Approved phone greeting and preferred tone of voice.</span></li>
+        <li class="problem-item"><span class="problem-index">02</span><span>Service menu, pricing, durations and practitioner preferences.</span></li>
+        <li class="problem-item"><span class="problem-index">03</span><span>Booking, deposit, rescheduling and cancellation policies.</span></li>
+        <li class="problem-item"><span class="problem-index">04</span><span>Escalation procedures for urgent or special customer requests.</span></li>
+        <li class="problem-item"><span class="problem-index">05</span><span>Exact support hours, call forwarding rules and reporting format.</span></li>
+      </ul>
+    </div>
+
+    <div class="media-frame reveal" style="aspect-ratio: 4 / 3;">
+      <img src="{% static 'images/concierge-support.jpg' %}" alt="AppointBridge receptionist reviewing salon guidelines">
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <img src="{% static 'images/salon-editorial.jpg' %}" alt="" class="cta-bg-image" aria-hidden="true">
+  <div class="container cta-content">
+    <span class="eyebrow">Step One</span>
+    <h2>Start With a Free, No-Obligation Consultation.</h2>
+    <p class="lead">Let's review your current phone flow and outline what calm, consistent support looks like for your team.</p>
+    <a href="{% url 'contact' %}" class="btn btn-champagne">Schedule Your Consultation</a>
+  </div>
+</section>
+{% endblock %}

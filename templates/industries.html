@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Industries We Serve — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">Industries We Serve</span>
+    <h1>Dedicated Support for the Beauty &amp; Wellness Industry.</h1>
+    <p class="lead">
+      We specialise in businesses where guest experience begins long before the appointment starts—starting with a warm, reassuring phone call.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="industries-grid">
+      {% for industry in industries %}
+      <article class="industry-card reveal">
+        <div class="industry-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+        </div>
+        <h3>{{ industry.name }}</h3>
+        <p>{{ industry.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="transparency-note reveal">
+      <strong>Note on Wellness Centres &amp; Med Spas:</strong> AppointBridge may support general administrative enquiries and scheduling for wellness centres and med spas. Any engagement involving medical or patient-related information is evaluated carefully against applicable privacy and contractual requirements before onboarding.
+    </div>
+  </div>
+</section>
+
+<section class="section section-ivory">
+  <div class="container split-grid">
+    <div class="reveal">
+      <span class="eyebrow">Common Challenges</span>
+      <h2>Every Studio Feels the Pressure of Unanswered Phones.</h2>
+      <div class="divider"></div>
+      <ul class="problem-list">
+        {% for problem in problems %}
+        <li class="problem-item">
+          <span class="problem-index">0{{ forloop.counter }}</span>
+          <span>{{ problem }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="media-frame reveal" style="aspect-ratio: 4 / 3;">
+      <img src="{% static 'images/spa-lounge.jpg' %}" alt="Calm day spa waiting area">
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <img src="{% static 'images/salon-editorial.jpg' %}" alt="" class="cta-bg-image" aria-hidden="true">
+  <div class="container cta-content">
+    <span class="eyebrow">Partner With Us</span>
+    <h2>Keep Your Team Present With Every Guest.</h2>
+    <p class="lead">Tell us about your studio and we'll map out a reception workflow that fits your service menu.</p>
+    <a href="{% url 'contact' %}" class="btn btn-champagne">Book a Free Consultation</a>
+  </div>
+</section>
+{% endblock %}

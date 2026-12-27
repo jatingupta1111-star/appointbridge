@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">Legal</span>
+    <h1>Terms of Service</h1>
+    <p class="lead">General terms governing the use of the AppointBridge website and consultation enquiries.</p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container legal-content">
+    <p><em>Last updated: {% now "F Y" %}</em></p>
+    <h2>1. Website Purpose</h2>
+    <p>This website provides general information about AppointBridge's remote receptionist and appointment support services. Submitting an enquiry or consultation request does not create a binding service agreement.</p>
+    <h2>2. Service Agreements</h2>
+    <p>Specific support schedules, pricing, call-handling procedures, authorised booking system access and reporting deliverables are defined exclusively in a separate written agreement signed by both parties.</p>
+    <h2>3. Third-Party Booking Platforms</h2>
+    <p>References to third-party booking software are for informational purposes only. AppointBridge does not claim official partnership, endorsement or affiliation with those providers.</p>
+    <h2>4. Contact</h2>
+    <p>Questions regarding these terms may be sent to <a href="mailto:{{ SITE_EMAIL }}" style="text-decoration:underline;">{{ SITE_EMAIL }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

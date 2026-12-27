@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pricing & Packages — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">Support Plans</span>
+    <h1>Flexible Support Plans for Every Business.</h1>
+    <p class="lead">
+      We provide custom quotations based on your salon's call volume, agreed coverage hours and appointment workflows—no hidden surprises or rigid templates.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="packages-grid">
+      {% for pkg in packages %}
+      <article class="package-card {% if pkg.recommended %}recommended{% endif %} reveal">
+        {% if pkg.recommended %}
+        <span class="package-badge">Recommended</span>
+        {% endif %}
+        <span class="package-tier">{{ pkg.tier }}</span>
+        <h3>{{ pkg.name }}</h3>
+        <p class="package-audience">{{ pkg.audience }}</p>
+        <div class="package-price">Custom Pricing</div>
+        <ul class="package-features">
+          {% for feature in pkg.features %}
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>{{ feature }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'contact' %}?package={{ pkg.slug }}" class="btn {% if pkg.recommended %}btn-champagne{% else %}btn-outline{% endif %} btn-block">
+          {{ pkg.cta_label }}
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="transparency-note reveal" style="margin-top:40px;">
+      <strong>Schedule &amp; Coverage Commitment:</strong> Support hours are clearly defined and agreed before onboarding. Extended or round-the-clock coverage is offered only when dedicated staffing and backup arrangements are confirmed for your schedule.
+    </div>
+  </div>
+</section>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently Asked Questions.</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="faq-list reveal">
+      {% for faq in faqs %}
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>{{ faq.question }}</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">{{ faq.answer }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

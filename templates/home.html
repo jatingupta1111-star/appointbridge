@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AppointBridge — Remote Receptionist & Appointment Support for Salons & Spas{% endblock %}
+
+{% block content %}
+<!-- Section 1: Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Remote Receptionist Services</span>
+      <h1>Every Call Matters. Every Appointment Counts.</h1>
+      <p class="lead">
+        AppointBridge provides professional remote receptionist and appointment management services for salons and spas across the United States. We help you manage customer calls, appointments and enquiries while you focus on delivering exceptional experiences.
+      </p>
+      <div class="hero-buttons">
+        <a href="{% url 'contact' %}" class="btn btn-primary">Book a Free Consultation</a>
+        <a href="{% url 'services' %}" class="btn btn-outline">Explore Our Services</a>
+      </div>
+      <div class="hero-highlights">
+        {% for item in hero_highlights %}
+        <div class="hero-highlight">
+          <span class="highlight-dot" aria-hidden="true"></span>
+          <span>{{ item }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-frame">
+        <img src="{% static 'images/hero-reception.jpg' %}" alt="Minimalist luxury salon and spa reception desk in warm ivory and travertine tones">
+      </div>
+      <div class="hero-caption-card">
+        <span>Human-Led Hospitality</span>
+        <p>Warm, attentive phone support tailored to your salon's approved procedures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: The Problem You Solve -->
+<section class="section section-white">
+  <div class="container split-grid">
+    <div class="media-frame reveal" style="aspect-ratio: 4 / 3;">
+      <img src="{% static 'images/spa-lounge.jpg' %}" alt="Serene day spa lounge with beige linen curtains and travertine table">
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">Why Phone Support Matters</span>
+      <h2>Don't Let Missed Calls Become Missed Appointments.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Your team excels when their attention is on the client in front of them—not juggling ringing phones and calendar administration.
+      </p>
+
+      <ul class="problem-list">
+        {% for problem in problems %}
+        <li class="problem-item">
+          <span class="problem-index">0{{ forloop.counter }}</span>
+          <span>{{ problem }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <p class="closing-statement">
+        "AppointBridge helps your business stay connected with customers, even when your team is busy."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Our Services (8 Services) -->
+<section class="section section-ivory" id="services">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>Complete Receptionist &amp; Appointment Support.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Inbound calls, outbound follow-ups and appointment coordination—handled by real people who represent your salon with poise.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {% for service in services %}
+      <article class="service-card reveal">
+        <div class="service-top">
+          <div class="service-icon" aria-hidden="true">
+            {% if service.icon == "phone-in" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            {% elif service.icon == "calendar" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            {% elif service.icon == "phone-out" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 7 23 1 17 1"/><line x1="16" y1="8" x2="23" y2="1"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            {% elif service.icon == "voicemail" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="11.5" r="4.5"/><circle cx="18.5" cy="11.5" r="4.5"/><line x1="5.5" y1="16" x2="18.5" y2="16"/></svg>
+            {% elif service.icon == "message" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            {% elif service.icon == "refresh" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            {% elif service.icon == "moon" %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            {% else %}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            {% endif %}
+          </div>
+          <span class="service-num">{{ service.number }}</span>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.short }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:44px;">
+      <a href="{% url 'services' %}" class="btn btn-outline">View Detailed Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Industries We Serve -->
+<section class="section section-white" id="industries">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Industries We Serve</span>
+      <h2>Dedicated Support for the Beauty &amp; Wellness Industry.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Our communication style and appointment workflows are crafted specifically for appointment-driven beauty and wellness businesses.
+      </p>
+    </div>
+
+    <div class="industries-grid">
+      {% for industry in industries %}
+      <article class="industry-card reveal">
+        <div class="industry-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+        </div>
+        <h3>{{ industry.name }}</h3>
+        <p>{{ industry.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="transparency-note reveal">
+      <strong>Wellness Centres &amp; Med Spas:</strong> We also support general scheduling enquiries for wellness centres and med spas. Work involving medical or patient-related information is accepted only after reviewing applicable privacy and contractual requirements.
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: How AppointBridge Works -->
+<section class="section section-charcoal" id="how-it-works">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>Simple Setup. Professional Support.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        A clear five-step onboarding process designed to align smoothly with your existing salon schedule and procedures.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      {% for step in process_steps %}
+      <div class="step-card reveal">
+        <div class="step-number">{{ step.number }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Why Choose AppointBridge -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Why AppointBridge</span>
+      <h2>More Than Just Answering Phone Calls.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Built on reliability, clear communication and respect for every customer interaction—without inflated promises.
+      </p>
+    </div>
+
+    <div class="benefits-grid">
+      {% for benefit in why_choose %}
+      <div class="benefit-item reveal">
+        <div class="benefit-marker" aria-hidden="true"></div>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Technology & Booking Systems -->
+<section class="section section-ivory">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Booking Workflows</span>
+      <h2>Working With Your Existing Appointment System.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        We adapt to the authorised booking platform your salon already relies on so there is no need to switch tools.
+      </p>
+    </div>
+
+    <div class="platforms-grid reveal">
+      {% for platform in booking_platforms %}
+      <div class="platform-tile">{{ platform }}</div>
+      {% endfor %}
+    </div>
+
+    <p class="platform-note">
+      AppointBridge is not an official partner or affiliate of the platforms listed above. We work within your client's authorised booking workflow and access arrangements agreed during onboarding.
+    </p>
+  </div>
+</section>
+
+<!-- Section 8: Packages -->
+<section class="section section-white" id="pricing">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Support Plans</span>
+      <h2>Flexible Support Plans for Every Business.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Every plan is scoped with custom pricing based on your call volume, agreed coverage schedule and workflow requirements.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+      {% for pkg in packages %}
+      <article class="package-card {% if pkg.recommended %}recommended{% endif %} reveal">
+        {% if pkg.recommended %}
+        <span class="package-badge">Recommended</span>
+        {% endif %}
+        <span class="package-tier">{{ pkg.tier }}</span>
+        <h3>{{ pkg.name }}</h3>
+        <p class="package-audience">{{ pkg.audience }}</p>
+        <div class="package-price">Custom Pricing</div>
+        <ul class="package-features">
+          {% for feature in pkg.features %}
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>{{ feature }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'contact' %}?package={{ pkg.slug }}" class="btn {% if pkg.recommended %}btn-champagne{% else %}btn-outline{% endif %} btn-block">
+          {{ pkg.cta_label }}
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="platform-note" style="margin-top:30px;">
+      All packages operate on clearly defined support schedules agreed before launch so your team always knows exact coverage hours.
+    </p>
+  </div>
+</section>
+
+<!-- Section 9: About AppointBridge -->
+<section class="section section-ivory" id="about">
+  <div class="container split-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">About AppointBridge</span>
+      <h2>Helping Salons Build Better Customer Connections.</h2>
+      <div class="divider"></div>
+      <p>
+        AppointBridge was created to help salons and spas deliver a smoother customer experience through professional remote receptionist and appointment support.
+      </p>
+      <p>
+        We believe every customer interaction matters. From answering incoming calls to managing appointment requests and following up with customers, our goal is to help businesses stay organised, responsive and connected.
+      </p>
+      <p>
+        We work as an extension of your team, following your business procedures and communication standards. AppointBridge is remotely operated from India and serves salons and spas across the United States.
+      </p>
+
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <strong>Human-Led Support</strong>
+          <span>Real receptionists on every call—no AI voice bots.</span>
+        </div>
+        <div class="about-pillar">
+          <strong>Transparent Operations</strong>
+          <span>Remotely operated from India for US salon schedules.</span>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <a href="{% url 'about' %}" class="btn btn-outline">Learn More About Us</a>
+      </div>
+    </div>
+
+    <div class="media-frame reveal" style="aspect-ratio: 4 / 3;">
+      <img src="{% static 'images/concierge-support.jpg' %}" alt="Professional remote receptionist taking notes at a clean ivory desk with headset">
+    </div>
+  </div>
+</section>
+
+<!-- Section 10: FAQ -->
+<section class="section section-white" id="faq">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Common Questions</span>
+      <h2>Frequently Asked Questions.</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="faq-list reveal">
+      {% for faq in faqs %}
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>{{ faq.question }}</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">{{ faq.answer }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Section 11: Final Call to Action -->
+<section class="cta-section">
+  <img src="{% static 'images/salon-editorial.jpg' %}" alt="" class="cta-bg-image" aria-hidden="true">
+  <div class="container cta-content reveal">
+    <span class="eyebrow">Let's Get Started</span>
+    <h2>Your Customers Deserve a Response. Your Team Deserves More Time.</h2>
+    <p class="lead">
+      Let's build a better appointment experience for your customers.
+    </p>
+    <a href="{% url 'contact' %}" class="btn btn-champagne">Book Your Free Consultation</a>
+  </div>
+</section>
+{% endblock %}

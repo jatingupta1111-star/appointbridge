@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us &amp; Book a Consultation — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">Contact AppointBridge</span>
+    <h1>Book a Free Consultation.</h1>
+    <p class="lead">
+      Tell us about your salon or spa, your current booking workflow and the phone support you need. We'll respond promptly to arrange a convenient consultation time.
+    </p>
+  </div>
+</section>
+
+<section class="section section-ivory">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Let's Talk About Your Salon's Support Needs.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Whether you're exploring overflow call handling, appointment confirmations or extended reception coverage, we're happy to walk you through how AppointBridge works.
+      </p>
+
+      <div class="contact-detail-list">
+        <div class="contact-detail">
+          <span>Email</span>
+          <a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>
+        </div>
+        <div class="contact-detail">
+          <span>Business Phone</span>
+          <a href="tel:{{ SITE_PHONE }}">{{ SITE_PHONE }}</a>
+        </div>
+        <div class="contact-detail">
+          <span>Operations</span>
+          <p>Remotely operated from India, serving salons &amp; spas across the United States.</p>
+        </div>
+        <div class="contact-detail">
+          <span>Service Model</span>
+          <p>Human-led remote receptionist support (no AI voice bots).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      {% if messages %}
+        {% for message in messages %}
+        <div class="alert" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="form-tabs" role="tablist">
+        <button type="button" class="form-tab {% if active_tab == 'consultation' %}active{% endif %}" data-tab="consultation">
+          Book a Consultation
+        </button>
+        <button type="button" class="form-tab {% if active_tab == 'message' %}active{% endif %}" data-tab="message">
+          General Enquiry
+        </button>
+      </div>
+
+      <!-- Consultation Booking Form -->
+      <div class="form-panel {% if active_tab == 'consultation' %}active{% endif %}" id="panel-consultation">
+        <form method="post" action="{% url 'contact' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="consultation">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ consultation_form.full_name.id_for_label }}">Full Name *</label>
+              {{ consultation_form.full_name }}
+              {% if consultation_form.full_name.errors %}<div class="form-error">{{ consultation_form.full_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ consultation_form.business_name.id_for_label }}">Business Name *</label>
+              {{ consultation_form.business_name }}
+              {% if consultation_form.business_name.errors %}<div class="form-error">{{ consultation_form.business_name.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ consultation_form.email.id_for_label }}">Email Address *</label>
+              {{ consultation_form.email }}
+              {% if consultation_form.email.errors %}<div class="form-error">{{ consultation_form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ consultation_form.phone.id_for_label }}">Phone Number *</label>
+              {{ consultation_form.phone }}
+              {% if consultation_form.phone.errors %}<div class="form-error">{{ consultation_form.phone.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ consultation_form.business_type.id_for_label }}">Business Type *</label>
+              {{ consultation_form.business_type }}
+              {% if consultation_form.business_type.errors %}<div class="form-error">{{ consultation_form.business_type.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ consultation_form.preferred_package.id_for_label }}">Package of Interest</label>
+              {{ consultation_form.preferred_package }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="{{ consultation_form.booking_system.id_for_label }}">Current Booking Software (optional)</label>
+            {{ consultation_form.booking_system }}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ consultation_form.support_requirements.id_for_label }}">Support Requirements *</label>
+            {{ consultation_form.support_requirements }}
+            {% if consultation_form.support_requirements.errors %}<div class="form-error">{{ consultation_form.support_requirements.errors.0 }}</div>{% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Request Free Consultation</button>
+        </form>
+      </div>
+
+      <!-- General Contact Form -->
+      <div class="form-panel {% if active_tab == 'message' %}active{% endif %}" id="panel-message">
+        <form method="post" action="{% url 'contact' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="contact">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ contact_form.full_name.id_for_label }}">Full Name *</label>
+              {{ contact_form.full_name }}
+              {% if contact_form.full_name.errors %}<div class="form-error">{{ contact_form.full_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ contact_form.business_name.id_for_label }}">Business Name</label>
+              {{ contact_form.business_name }}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ contact_form.email.id_for_label }}">Email Address *</label>
+              {{ contact_form.email }}
+              {% if contact_form.email.errors %}<div class="form-error">{{ contact_form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ contact_form.phone.id_for_label }}">Phone Number</label>
+              {{ contact_form.phone }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="{{ contact_form.subject.id_for_label }}">Subject *</label>
+            {{ contact_form.subject }}
+            {% if contact_form.subject.errors %}<div class="form-error">{{ contact_form.subject.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ contact_form.message.id_for_label }}">Message *</label>
+            {{ contact_form.message }}
+            {% if contact_form.message.errors %}<div class="form-error">{{ contact_form.message.errors.0 }}</div>{% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

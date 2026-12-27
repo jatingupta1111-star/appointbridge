@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Services — AppointBridge{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow">Our Services</span>
+    <h1>Complete Receptionist &amp; Appointment Support.</h1>
+    <p class="lead">
+      Eight core services tailored specifically for salons and spas across the United States—delivered by real, attentive receptionists following your approved procedures.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="services-grid">
+      {% for service in services %}
+      <article class="service-card reveal">
+        <div class="service-top">
+          <span class="service-num">{{ service.number }}</span>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.short }}</p>
+        <p class="service-detail">{{ service.details }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ivory">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Existing Systems</span>
+      <h2>Working With Your Existing Appointment System.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Once we verify authorised access and learn your booking rules, we can coordinate schedules directly within your salon's preferred software.
+      </p>
+    </div>
+
+    <div class="platforms-grid reveal">
+      {% for platform in booking_platforms %}
+      <div class="platform-tile">{{ platform }}</div>
+      {% endfor %}
+    </div>
+
+    <p class="platform-note">
+      AppointBridge is not an official partner or affiliate of these platforms. Support is provided through client-authorised booking workflows.
+    </p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <img src="{% static 'images/salon-editorial.jpg' %}" alt="" class="cta-bg-image" aria-hidden="true">
+  <div class="container cta-content">
+    <span class="eyebrow">Tailored Support</span>
+    <h2>Build a Support Plan Around Your Salon's Day.</h2>
+    <p class="lead">Share your call volume, peak hours and services—we'll recommend a clear, practical coverage plan.</p>
+    <a href="{% url 'contact' %}" class="btn btn-champagne">Book a Free Consultation</a>
+  </div>
+</section>
+{% endblock %}
