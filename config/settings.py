@@ -19,7 +19,7 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,.onrender.com,.railway.app,appointbridge.com,www.appointbridge.com",
+        "localhost,127.0.0.1,.onrender.com,.railway.app,appointbridge.com,www.appointbridge.com,myappointbridge.com,www.myappointbridge.com",
     ).split(",")
     if host.strip()
 ]
@@ -33,7 +33,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "DJANGO_CSRF_TRUSTED_ORIGINS",
-        "https://*.onrender.com,https://*.railway.app,https://appointbridge.com,https://www.appointbridge.com",
+        "https://*.onrender.com,https://*.railway.app,https://appointbridge.com,https://www.appointbridge.com,https://myappointbridge.com,https://www.myappointbridge.com",
     ).split(",")
     if origin.strip()
 ]
@@ -160,11 +160,11 @@ EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() in ("true", "1", "yes")
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "hello@appointbridge.com")
-NOTIFICATION_EMAIL = os.getenv("NOTIFICATION_EMAIL", "hello@appointbridge.com")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "appointbridge.support@gmail.com")
+NOTIFICATION_EMAIL = os.getenv("NOTIFICATION_EMAIL", "appointbridge.support@gmail.com")
 
 # Site metadata
 SITE_NAME = "AppointBridge"
 SITE_TAGLINE = "Reception & Appointment Support"
-SITE_EMAIL = os.getenv("SITE_EMAIL", "hello@appointbridge.com")
+SITE_EMAIL = os.getenv("SITE_EMAIL", "appointbridge.support@gmail.com")
 SITE_PHONE = os.getenv("SITE_PHONE", "+1 (800) 555-0194")
