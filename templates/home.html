@@ -113,6 +113,20 @@
       {% endfor %}
     </div>
 
+    <div class="ai-spotlight reveal">
+      <div class="ai-spotlight-copy">
+        <span class="eyebrow">Optional Add-On</span>
+        <h3>AI Voice Receptionist for After-Hours Support.</h3>
+        <p>
+          Never leave evening or weekend callers at a dead end. Our optional AI voice receptionist answers calls outside business hours using your approved greeting, captures booking requests, shares hours and pricing, and sends a clean summary for our human team to follow up the next morning.
+        </p>
+      </div>
+      <div class="ai-spotlight-action" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-champagne" data-open-voice-ai>Try Live AI Voice Demo</button>
+        <a href="{% url 'contact' %}?package=premium" class="btn btn-outline-light">Ask About After-Hours AI</a>
+      </div>
+    </div>
+
     <div style="text-align:center; margin-top:44px;">
       <a href="{% url 'services' %}" class="btn btn-outline">View Detailed Services</a>
     </div>
@@ -283,8 +297,8 @@
 
       <div class="about-pillars">
         <div class="about-pillar">
-          <strong>Human-Led Support</strong>
-          <span>Real receptionists on every call—no AI voice bots.</span>
+          <strong>Human-Led + AI After Hours</strong>
+          <span>Real receptionists by day, optional AI voice receptionist after hours.</span>
         </div>
         <div class="about-pillar">
           <strong>Transparent Operations</strong>
