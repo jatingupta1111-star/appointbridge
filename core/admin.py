@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import ConsultationRequest, ContactMessage
+from .models import AfterHoursCallLog, ConsultationRequest, ContactMessage
 
 
 @admin.register(ConsultationRequest)
@@ -47,5 +47,14 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ("subject", "full_name", "business_name", "email", "status", "created_at")
     list_filter = ("status", "created_at")
     search_fields = ("subject", "full_name", "business_name", "email", "message")
+    readonly_fields = ("created_at",)
+    list_editable = ("status",)
+
+
+@admin.register(AfterHoursCallLog)
+class AfterHoursCallLogAdmin(admin.ModelAdmin):
+    list_display = ("caller_name", "business_name", "phone", "summary", "status", "created_at")
+    list_filter = ("status", "created_at")
+    search_fields = ("caller_name", "business_name", "phone", "email", "summary", "transcript")
     readonly_fields = ("created_at",)
     list_editable = ("status",)

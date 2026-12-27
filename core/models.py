@@ -81,3 +81,30 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.subject} — {self.full_name}"
+
+
+class AfterHoursCallLog(models.Model):
+    STATUS_CHOICES = [
+        ("new", "New — Morning Follow-Up"),
+        ("followed_up", "Followed Up"),
+        ("booked", "Appointment Booked"),
+        ("closed", "Closed"),
+    ]
+
+    caller_name = models.CharField("Caller name", max_length=120, blank=True)
+    business_name = models.CharField("Salon / spa name", max_length=160, blank=True)
+    phone = models.CharField("Phone number", max_length=40, blank=True)
+    email = models.EmailField("Email address", blank=True)
+    summary = models.CharField("Call summary", max_length=240, blank=True)
+    transcript = models.TextField("Conversation transcript")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="new")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "AI After-Hours Call Log"
+        verbose_name_plural = "AI After-Hours Call Logs"
+
+    def __str__(self):
+        label = self.caller_name or self.business_name or "Website Caller"
+        return f"AI Call: {label} ({self.get_status_display()})"

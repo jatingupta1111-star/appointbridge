@@ -1,7 +1,11 @@
+import json
+
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
 from .content import (
     BOOKING_PLATFORMS,
@@ -15,6 +19,8 @@ from .content import (
     WHY_CHOOSE,
 )
 from .forms import ConsultationForm, ContactForm
+from .models import AfterHoursCallLog
+from .voice_ai import generate_receptionist_reply
 
 
 def _notify_consultation(instance):
@@ -170,3 +176,64 @@ def privacy_page(request):
 
 def terms_page(request):
     return render(request, "terms.html", {"active_nav": ""})
+
+
+@require_POST
+def voice_receptionist_reply(request):
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "Invalid JSON body."}, status=400)
+
+    message = str(payload.get("message", "")).strip()
+    history = payload.get("history") or []
+    if not message:
+        return JsonResponse({"error": "Message is required."}, status=400)
+
+    reply = generate_receptionist_reply(message, history if isinstance(history, list) else [])
+    return JsonResponse({"reply": reply})
+
+
+@require_POST
+def voice_receptionist_log(request):
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "Invalid JSON body."}, status=400)
+
+    caller_name = str(payload.get("caller_name", "")).strip()[:120]
+    business_name = str(payload.get("business_name", "")).strip()[:160]
+    phone = str(payload.get("phone", "")).strip()[:40]
+    email = str(payload.get("email", "")).strip()[:254]
+    summary = str(payload.get("summary", "After-hours AI voice enquiry")).strip()[:240]
+    transcript = str(payload.get("transcript", "")).strip()
+
+    if not transcript and not (caller_name or phone or email):
+        return JsonResponse({"error": "Call details or transcript required."}, status=400)
+
+    log = AfterHoursCallLog.objects.create(
+        caller_name=caller_name,
+        business_name=business_name,
+        phone=phone,
+        email=email,
+        summary=summary,
+        transcript=transcript,
+    )
+
+    send_mail(
+        subject=f"[AppointBridge] AI After-Hours Call — {business_name or caller_name or 'New Caller'}",
+        message=(
+            f"New after-hours AI voice receptionist call saved.\n\n"
+            f"Caller: {caller_name or 'Not provided'}\n"
+            f"Business: {business_name or 'Not provided'}\n"
+            f"Phone: {phone or 'Not provided'}\n"
+            f"Email: {email or 'Not provided'}\n"
+            f"Summary: {summary}\n\n"
+            f"Transcript:\n{transcript}\n"
+        ),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[settings.NOTIFICATION_EMAIL],
+        fail_silently=True,
+    )
+
+    return JsonResponse({"ok": True, "id": log.id})

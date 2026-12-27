@@ -60,8 +60,8 @@ SERVICES = [
     {
         "number": "07",
         "title": "After-Hours Customer Support",
-        "short": "Handle customer calls outside normal salon operating hours according to the agreed support schedule.",
-        "details": "Extend your responsiveness into evenings or weekends under clearly defined coverage windows.",
+        "short": "Keep lines covered outside normal salon hours using an agreed human schedule or an optional AI voice receptionist.",
+        "details": "After-hours callers can leave booking requests, get service information and receive a prompt next-morning follow-up from our human team.",
         "icon": "moon",
     },
     {
@@ -136,8 +136,8 @@ PROCESS_STEPS = [
 
 WHY_CHOOSE = [
     {
-        "title": "Human-Led Customer Support",
-        "description": "Every call is answered by a real, courteous receptionist—never a robotic script or automated AI voice.",
+        "title": "Human-Led First, AI After Hours",
+        "description": "Real, courteous receptionists handle your daytime calls—with an optional AI voice receptionist to capture enquiries overnight.",
     },
     {
         "title": "Dedicated Salon & Spa Focus",
@@ -198,7 +198,7 @@ PACKAGES = [
             "Outbound follow-ups",
             "Appointment confirmations",
             "Rescheduling and cancellations",
-            "Extended support hours",
+            "Optional AI voice receptionist after hours",
             "Regular reporting",
         ],
     },
@@ -211,10 +211,10 @@ PACKAGES = [
         "cta_label": "Custom quotation",
         "features": [
             "Everything in Professional",
-            "After-hours support",
+            "Human + AI voice receptionist after-hours coverage",
             "Extended inbound and outbound coverage",
-            "Custom call-handling workflows",
-            "Priority escalation",
+            "Custom call-handling & AI greeting workflows",
+            "Priority escalation & morning call summaries",
             "Custom reporting",
         ],
     },
@@ -235,7 +235,11 @@ FAQS = [
     },
     {
         "question": "Can you handle calls after business hours?",
-        "answer": "Yes, after-hours support is available according to a clearly defined schedule agreed during onboarding. We confirm exact coverage windows up front so your team always knows when calls are being covered.",
+        "answer": "Yes. We offer after-hours coverage through either an agreed human support schedule or an optional AI voice receptionist. After-hours AI calls capture customer details, answer basic questions about hours and services, and send structured summaries so our human team can confirm bookings the next morning.",
+    },
+    {
+        "question": "Will our customers speak to a real person or AI?",
+        "answer": "During your core business hours, calls are answered by real, human receptionists trained on your salon's procedures. The AI voice receptionist is completely optional and used specifically for after-hours or overflow coverage, transparently configured with your salon's approved greeting and escalation rules.",
     },
     {
         "question": "Do we need to change our existing phone number?",
