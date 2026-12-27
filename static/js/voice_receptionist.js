@@ -1,6 +1,6 @@
-/* AppointBridge — After-Hours AI Assistant
-   Uses native Web Speech API (SpeechRecognition + SpeechSynthesis)
-   with full text fallback and Django backend persistence. */
+/* AppointBridge — Instant After-Hours AI Assistant
+   Zero-latency local answers for core FAQs + server fallback
+   for open-ended questions / Gemini LLM, with Web Speech API. */
 
 document.addEventListener("DOMContentLoaded", () => {
   const widget = document.getElementById("voice-ai-widget");
@@ -20,13 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusEl = document.getElementById("voice-ai-status");
 
   const greeting =
-    "Hello, thank you for calling AppointBridge after-hours support! I am your AI assistant. You can tap the microphone to speak with me, or type below. How can I help your salon or spa today?";
+    "Hello, thank you for calling AppointBridge after-hours support! I am your AI assistant. Tap the microphone to speak or type below. How can I help your salon or spa today?";
 
   const history = [];
   let isOpen = false;
   let isListening = false;
   let voiceEnabled = true;
   let greeted = false;
+  let cachedVoice = null;
 
   const getCsrfToken = () => {
     const match = document.cookie.match(/csrftoken=([^;]+)/);
@@ -49,8 +50,9 @@ document.addEventListener("DOMContentLoaded", () => {
     transcriptEl.scrollTop = transcriptEl.scrollHeight;
   };
 
-  const pickVoice = () => {
-    if (!("speechSynthesis" in window)) return null;
+  // Pre-cache preferred voice so speech starts immediately
+  const loadVoice = () => {
+    if (!("speechSynthesis" in window)) return;
     const voices = window.speechSynthesis.getVoices() || [];
     const preferred = [
       "Google US English",
@@ -61,10 +63,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     for (const name of preferred) {
       const found = voices.find((v) => v.name.includes(name) && v.lang.startsWith("en"));
-      if (found) return found;
+      if (found) {
+        cachedVoice = found;
+        return;
+      }
     }
-    return voices.find((v) => v.lang.startsWith("en-US")) || voices.find((v) => v.lang.startsWith("en")) || null;
+    cachedVoice =
+      voices.find((v) => v.lang.startsWith("en-US")) ||
+      voices.find((v) => v.lang.startsWith("en")) ||
+      null;
   };
+
+  if ("speechSynthesis" in window) {
+    loadVoice();
+    window.speechSynthesis.onvoiceschanged = loadVoice;
+  }
 
   const speak = (text) => {
     if (!voiceEnabled || !("speechSynthesis" in window)) {
@@ -73,22 +86,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    const voice = pickVoice();
-    if (voice) utter.voice = voice;
-    utter.rate = 0.98;
-    utter.pitch = 1.02;
+    if (cachedVoice) utter.voice = cachedVoice;
+    utter.rate = 1.04;
+    utter.pitch = 1.0;
     utter.onstart = () => setStatus("AI Assistant is speaking...", "speaking");
     utter.onend = () => setStatus("Ready — tap mic or type", "idle");
     utter.onerror = () => setStatus("Ready — tap mic or type", "idle");
     window.speechSynthesis.speak(utter);
   };
 
+  // Instant zero-latency answers for common AppointBridge enquiries
+  const getInstantReply = (message) => {
+    const t = message.toLowerCase().trim();
+    if (/(price|pricing|cost|how much|package|plan|quote)/.test(t)) {
+      return "We offer three flexible plans—Starter for essential inbound reception, Professional for complete appointment support including confirmations and optional after-hours AI, and Premium for extended coverage. All pricing is custom based on your call volume and schedule. Would you like to leave your salon name and phone number for a tailored quote?";
+    }
+    if (/(book|appointment|consult|schedule|call back|callback|demo)/.test(t)) {
+      return "I would be happy to arrange a free consultation with our team. Could you share your name, your salon or spa name, and the best phone number or email to reach you tomorrow morning?";
+    }
+    if (/(after hour|after-hour|ai|voice|night|weekend|24\/7|24 7)/.test(t)) {
+      return "During business hours, your calls are answered by real, trained human receptionists. For evenings and weekends, we offer optional AI voice support to capture enquiries and send structured summaries for our human team to confirm first thing next morning.";
+    }
+    if (/(vagaro|square|glossgenius|zenoti|meevo|fresha|software|system)/.test(t)) {
+      return "We work directly within your authorised booking workflow, including Vagaro, Square Appointments, GlossGenius, Zenoti, Meevo, and Fresha. We are not official partners of those platforms—we simply follow the access and booking rules you approve during onboarding.";
+    }
+    if (/(where|located|location|india|office|united states)/.test(t)) {
+      return "AppointBridge is remotely operated from India and serves salons, spas, and wellness studios across the United States on agreed US business schedules.";
+    }
+    if (/(phone number|keep my number|forward|change number)/.test(t)) {
+      return "No need to change your phone number. You keep your existing salon number and simply forward calls to AppointBridge during agreed hours, overflow periods, or after closing.";
+    }
+    if (/(service|what do you do|offer|help)/.test(t)) {
+      return "We provide inbound call answering, appointment booking, outbound confirmations and follow-ups, missed-call and voicemail callbacks, customer enquiry handling, rescheduling and cancellation support, and after-hours coverage.";
+    }
+    if (/(salon|spa|nail|lash|brow|massage|clinic|med spa|industry)/.test(t)) {
+      return "We specialise in hair salons, day spas, nail studios, beauty clinics, lash and brow studios, and massage studios. For wellness centres and med spas, we review privacy and contractual requirements before handling any patient-related information.";
+    }
+    if (/(email|contact|reach|support)/.test(t)) {
+      return "You can reach our team directly at appointbridge.support@gmail.com, or click Save Call Summary below to leave your details for prompt follow-up.";
+    }
+    if (/^(hi|hello|hey|good evening|good morning|good afternoon)\b/.test(t)) {
+      return "Hello, thank you for calling AppointBridge after-hours support! How can I help your salon or spa today—services, pricing, booking software, or scheduling a free consultation?";
+    }
+    if (/(thank|bye|goodbye|that's all|thats all)/.test(t)) {
+      return "Thank you for speaking with AppointBridge! Click Save Call Summary if you would like our team to follow up tomorrow morning. Have a wonderful rest of your day.";
+    }
+    return null;
+  };
+
   const sendMessage = async (text) => {
     const clean = text.trim();
     if (!clean) return;
     appendMessage("user", clean);
-    setStatus("AI Assistant is thinking...", "thinking");
 
+    // 1. Instant response (0ms wait) for all common AppointBridge topics
+    const instant = getInstantReply(clean);
+    if (instant) {
+      appendMessage("assistant", instant);
+      speak(instant);
+      return;
+    }
+
+    // 2. Server fallback for open-ended questions (or Gemini API when configured)
+    setStatus("Responding...", "thinking");
     try {
       const resp = await fetch("/api/voice-receptionist/", {
         method: "POST",
@@ -102,12 +162,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }),
       });
       const data = await resp.json();
-      const reply = data.reply || "I noted your message for our team. Please leave your details below so we can follow up.";
+      const reply =
+        data.reply ||
+        "Thank you for sharing that. I have noted your question—click Save Call Summary below or email appointbridge.support@gmail.com for a prompt reply.";
       appendMessage("assistant", reply);
       speak(reply);
     } catch {
       const fallback =
-        "I'm having trouble reaching our server right now. Please leave your details using Save Call Summary below, or email appointbridge.support@gmail.com.";
+        "Thank you for sharing that. I have noted your question for our team. You can leave your details using Save Call Summary below or email appointbridge.support@gmail.com.";
       appendMessage("assistant", fallback);
       speak(fallback);
     }
@@ -238,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
       business_name: saveForm.business_name.value.trim(),
       phone: saveForm.phone.value.trim(),
       email: saveForm.email.value.trim(),
-      summary: "After-hours AI voice receptionist enquiry",
+      summary: "After-hours AI voice enquiry",
       transcript: transcriptText,
     };
 
@@ -255,7 +317,8 @@ document.addEventListener("DOMContentLoaded", () => {
       saveStatus.textContent = "Saved! Our team will follow up tomorrow morning.";
       saveForm.reset();
     } catch {
-      saveStatus.textContent = "Could not save right now. Please email appointbridge.support@gmail.com.";
+      saveStatus.textContent =
+        "Could not save right now. Please email appointbridge.support@gmail.com.";
     }
   });
 });
