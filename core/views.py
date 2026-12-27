@@ -23,6 +23,38 @@ from .models import AfterHoursCallLog
 from .voice_ai import generate_receptionist_reply
 
 
+def _send_client_confirmation(recipient_email, recipient_name, business_name="", enquiry_type="enquiry"):
+    """Send a brief, professional automated thank-you email to the salon/spa owner."""
+    if not recipient_email:
+        return
+
+    greeting_name = recipient_name.strip() if recipient_name and recipient_name.strip() else "there"
+    business_phrase = f" for {business_name.strip()}" if business_name and business_name.strip() else ""
+
+    subject = f"Thank You for Contacting {settings.SITE_NAME}"
+    body = (
+        f"Dear {greeting_name},\n\n"
+        f"Thank you for reaching out to {settings.SITE_NAME}{business_phrase}. "
+        f"We have received your {enquiry_type} and appreciate your interest in our reception "
+        f"and appointment support services.\n\n"
+        f"A member of our team is reviewing your details and will contact you shortly to discuss "
+        f"how we can best support your business.\n\n"
+        f"If you have any urgent questions in the meantime, simply reply to this email or reach us "
+        f"at {settings.SITE_EMAIL}.\n\n"
+        f"Warm regards,\n"
+        f"The {settings.SITE_NAME} Team\n"
+        f"{settings.SITE_TAGLINE}\n"
+        f"{settings.SITE_EMAIL}\n"
+    )
+    send_mail(
+        subject=subject,
+        message=body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[recipient_email],
+        fail_silently=True,
+    )
+
+
 def _notify_consultation(instance):
     subject = f"[AppointBridge] New Consultation Request — {instance.business_name}"
     body = (
@@ -143,9 +175,15 @@ def contact_page(request):
             if contact_form.is_valid():
                 instance = contact_form.save()
                 _notify_contact(instance)
+                _send_client_confirmation(
+                    recipient_email=instance.email,
+                    recipient_name=instance.full_name,
+                    business_name=instance.business_name,
+                    enquiry_type="enquiry",
+                )
                 messages.success(
                     request,
-                    "Thank you for reaching out. Your message has been received and we will respond shortly.",
+                    "Thank you for contacting AppointBridge. We have sent a confirmation email and our team will contact you soon.",
                 )
                 return redirect("contact")
         else:
@@ -154,9 +192,15 @@ def contact_page(request):
             if consultation_form.is_valid():
                 instance = consultation_form.save()
                 _notify_consultation(instance)
+                _send_client_confirmation(
+                    recipient_email=instance.email,
+                    recipient_name=instance.full_name,
+                    business_name=instance.business_name,
+                    enquiry_type="consultation request",
+                )
                 messages.success(
                     request,
-                    "Thank you for booking a consultation. We have received your enquiry and will follow up to confirm your preferred time.",
+                    "Thank you for booking a consultation with AppointBridge. We have sent a confirmation email and our team will contact you soon.",
                 )
                 return redirect("contact")
 
@@ -235,5 +279,13 @@ def voice_receptionist_log(request):
         recipient_list=[settings.NOTIFICATION_EMAIL],
         fail_silently=True,
     )
+
+    if email:
+        _send_client_confirmation(
+            recipient_email=email,
+            recipient_name=caller_name,
+            business_name=business_name,
+            enquiry_type="after-hours enquiry",
+        )
 
     return JsonResponse({"ok": True, "id": log.id})
