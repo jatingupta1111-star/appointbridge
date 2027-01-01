@@ -1,4 +1,4 @@
-"""Structured content matching the AppointBridge website specification."""
+"""Structured content matching the AppointCove website specification."""
 
 HERO_HIGHLIGHTS = [
     "Professional Call Handling",
@@ -60,8 +60,8 @@ SERVICES = [
     {
         "number": "07",
         "title": "After-Hours Customer Support",
-        "short": "Keep lines covered outside normal salon hours using an agreed human schedule or an optional AI voice receptionist.",
-        "details": "After-hours callers can leave booking requests, get service information and receive a prompt next-morning follow-up from our human team.",
+        "short": "Handle customer calls outside normal salon operating hours according to the agreed support schedule.",
+        "details": "Extend your responsiveness into evenings or weekends under clearly defined coverage windows.",
         "icon": "moon",
     },
     {
@@ -136,8 +136,8 @@ PROCESS_STEPS = [
 
 WHY_CHOOSE = [
     {
-        "title": "Human-Led First, AI After Hours",
-        "description": "Real, courteous receptionists handle your daytime calls—with an optional AI voice receptionist to capture enquiries overnight.",
+        "title": "Human-Led Customer Support",
+        "description": "Every call is answered by a real, courteous receptionist—never a robotic script or automated AI voice.",
     },
     {
         "title": "Dedicated Salon & Spa Focus",
@@ -198,7 +198,7 @@ PACKAGES = [
             "Outbound follow-ups",
             "Appointment confirmations",
             "Rescheduling and cancellations",
-            "Optional AI voice receptionist after hours",
+            "Extended support hours",
             "Regular reporting",
         ],
     },
@@ -211,10 +211,10 @@ PACKAGES = [
         "cta_label": "Custom quotation",
         "features": [
             "Everything in Professional",
-            "Human + AI voice receptionist after-hours coverage",
+            "After-hours support (up to 2 hours daily)",
             "Extended inbound and outbound coverage",
-            "Custom call-handling & AI greeting workflows",
-            "Priority escalation & morning call summaries",
+            "Custom call-handling workflows",
+            "Priority escalation",
             "Custom reporting",
         ],
     },
@@ -222,8 +222,8 @@ PACKAGES = [
 
 FAQS = [
     {
-        "question": "What services does AppointBridge provide?",
-        "answer": "AppointBridge provides human-led remote receptionist and appointment management services for salons and spas. This includes inbound call answering, appointment booking, outbound calling, missed-call and voicemail follow-ups, customer enquiry handling, rescheduling and cancellation support, after-hours coverage on agreed schedules, and appointment confirmations.",
+        "question": "What services does AppointCove provide?",
+        "answer": "AppointCove provides human-led remote receptionist and appointment management services for salons and spas. This includes inbound call answering, appointment booking, outbound calling, missed-call and voicemail follow-ups, customer enquiry handling, rescheduling and cancellation support, after-hours coverage on agreed schedules, and appointment confirmations.",
     },
     {
         "question": "Do you answer incoming and outgoing calls?",
@@ -235,15 +235,11 @@ FAQS = [
     },
     {
         "question": "Can you handle calls after business hours?",
-        "answer": "Yes. We offer after-hours coverage through either an agreed human support schedule or an optional AI voice receptionist. After-hours AI calls capture customer details, answer basic questions about hours and services, and send structured summaries so our human team can confirm bookings the next morning.",
-    },
-    {
-        "question": "Will our customers speak to a real person or AI?",
-        "answer": "During your core business hours, calls are answered by real, human receptionists trained on your salon's procedures. The AI voice receptionist is completely optional and used specifically for after-hours or overflow coverage, transparently configured with your salon's approved greeting and escalation rules.",
+        "answer": "Yes. Our Premium plan includes up to 2 hours of dedicated after-hours coverage each day on a clearly defined schedule agreed during onboarding, so your team always knows the exact window covered.",
     },
     {
         "question": "Do we need to change our existing phone number?",
-        "answer": "No. You keep your existing salon or spa phone number. Calls can be forwarded to AppointBridge during agreed hours, overflow periods or after closing—depending on your preference and phone provider setup.",
+        "answer": "No. You keep your existing salon or spa phone number. Calls can be forwarded to AppointCove during agreed hours, overflow periods or after closing—depending on your preference and phone provider setup.",
     },
     {
         "question": "How does your onboarding process work?",
@@ -258,8 +254,8 @@ FAQS = [
         "answer": "Yes. While we outline three core tiers—Starter, Professional and Premium—every salon operates differently. We provide custom quotations based on your coverage hours, call volume and workflow needs.",
     },
     {
-        "question": "Where is AppointBridge's team located?",
-        "answer": "AppointBridge is remotely operated from India and serves salons, spas and beauty businesses across the United States. We work transparently with your team on US business schedules.",
+        "question": "Where is AppointCove's team located?",
+        "answer": "AppointCove is a dedicated remote receptionist team serving salons, spas and beauty businesses across the United States. Our specialists work seamlessly on US business schedules with clear, transparent communication.",
     },
     {
         "question": "How can we get started?",

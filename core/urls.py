@@ -12,6 +12,4 @@ urlpatterns = [
     path("contact/", views.contact_page, name="contact"),
     path("privacy-policy/", views.privacy_page, name="privacy"),
     path("terms-of-service/", views.terms_page, name="terms"),
-    path("api/voice-receptionist/", views.voice_receptionist_reply, name="voice_receptionist_reply"),
-    path("api/voice-receptionist/log/", views.voice_receptionist_log, name="voice_receptionist_log"),
 ]
