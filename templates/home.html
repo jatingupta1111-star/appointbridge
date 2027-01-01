@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}AppointBridge — Remote Receptionist & Appointment Support for Salons & Spas{% endblock %}
+{% block title %}AppointCove — Remote Receptionist & Appointment Support for Salons & Spas{% endblock %}
 
 {% block content %}
 <!-- Section 1: Hero -->
@@ -11,11 +11,14 @@
       <span class="eyebrow">Remote Receptionist Services</span>
       <h1>Every Call Matters. Every Appointment Counts.</h1>
       <p class="lead">
-        AppointBridge provides professional remote receptionist and appointment management services for salons and spas across the United States. We help you manage customer calls, appointments and enquiries while you focus on delivering exceptional experiences.
+        AppointCove provides professional remote receptionist and appointment management services for salons and spas across the United States. We help you manage customer calls, appointments and enquiries while you focus on delivering exceptional experiences.
       </p>
       <div class="hero-buttons">
         <a href="{% url 'contact' %}" class="btn btn-primary">Book a Free Consultation</a>
-        <a href="{% url 'services' %}" class="btn btn-outline">Explore Our Services</a>
+        <button type="button" class="btn btn-outline hero-video-btn" id="open-video-modal-btn">
+          <span class="hero-video-dot" aria-hidden="true"></span>
+          Meet a Receptionist Live
+        </button>
       </div>
       <div class="hero-highlights">
         {% for item in hero_highlights %}
@@ -28,13 +31,388 @@
     </div>
 
     <div class="hero-media">
-      <div class="hero-frame">
-        <img src="{% static 'images/hero-reception.jpg' %}" alt="Minimalist luxury salon and spa reception desk in warm ivory and travertine tones">
+      <div class="hero-3d-backplate" aria-hidden="true"></div>
+      <div class="hero-orbit-ring hero-orbit-1" aria-hidden="true"></div>
+      <div class="hero-orbit-ring hero-orbit-2" aria-hidden="true"></div>
+
+      <div class="hero-float-badge hero-badge-top" aria-hidden="true">
+        <span class="live-status-dot"></span>
+        <span>
+          <strong>Live Reception Desk</strong>
+          <small>100% Human-Led · Zero Bots</small>
+        </span>
+        <span class="mini-wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
       </div>
-      <div class="hero-caption-card">
-        <span>Human-Led Hospitality</span>
-        <p>Warm, attentive phone support tailored to your salon's approved procedures.</p>
+
+      <div class="hero-frame hero-live-call is-live" id="hero-live-call">
+        <div class="talking-avatar-stack">
+          <img
+            src="{% static 'images/concierge-idle.jpg' %}"
+            alt="AppointCove live remote receptionist wearing a wireless headset in a luxury office"
+            class="avatar-frame avatar-cinema"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <video
+            id="hero-desk-video"
+            class="avatar-frame avatar-video-slot"
+            autoplay
+            muted
+            loop
+            playsinline
+            poster="{% static 'images/concierge-idle.jpg' %}"
+            data-src="{% static 'video/receptionist-live.mp4' %}"
+            aria-hidden="true"
+          ></video>
+          <div class="call-voice-halo" aria-hidden="true"></div>
+          <div class="call-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="call-live-chip" aria-hidden="true">
+          <span class="live-status-dot"></span>
+          <span>Live Call Preview</span>
+          <span class="mini-wave">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+
+        <button type="button" class="call-toggle-btn" id="call-toggle-btn" aria-label="Pause live preview" title="Pause or resume live preview">
+          <span class="call-toggle-icon" aria-hidden="true">❚❚</span>
+        </button>
       </div>
+
+      <div class="hero-float-badge hero-badge-side" aria-hidden="true">
+        <span class="badge-ring">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <span>
+          <strong>Booking Synced</strong>
+          <small>Vagaro · Square · Fresha</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Signature 3D Interactive Customer Support Flow Strip -->
+<section class="support-stage-section" aria-label="How AppointCove handles every client call">
+  <div class="container">
+    <div class="support-stage-3d reveal" id="support-stage-3d">
+      <div class="support-stage-head">
+        <div>
+          <span class="stage-eyebrow">Live Call Concierge Flow</span>
+          <h3>Every Call Handled Like Your Best Front Desk.</h3>
+        </div>
+        <div class="stage-live-pill">
+          <span class="live-status-dot"></span>
+          <span>Human-Led US Support</span>
+        </div>
+      </div>
+
+      <div class="support-pipeline">
+        <div class="pipeline-rail" aria-hidden="true">
+          <span class="pipeline-pulse"></span>
+        </div>
+
+        <button type="button" class="pipeline-node active" data-stage="0">
+          <span class="node-step">01</span>
+          <span class="node-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <strong>Call Answered</strong>
+          <small>Warm greeting in your brand's voice</small>
+        </button>
+
+        <button type="button" class="pipeline-node" data-stage="1">
+          <span class="node-step">02</span>
+          <span class="node-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <strong>Client Assisted</strong>
+          <small>Questions, pricing &amp; policies handled</small>
+        </button>
+
+        <button type="button" class="pipeline-node" data-stage="2">
+          <span class="node-step">03</span>
+          <span class="node-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <strong>Booking Synced</strong>
+          <small>Updated directly in your calendar</small>
+        </button>
+
+        <button type="button" class="pipeline-node" data-stage="3">
+          <span class="node-step">04</span>
+          <span class="node-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          <strong>Salon Updated</strong>
+          <small>Clear summary &amp; follow-ups logged</small>
+        </button>
+      </div>
+
+      <div class="stage-detail-bar" id="stage-detail-bar">
+        <span class="stage-detail-label">Active Step</span>
+        <p id="stage-detail-text">A real, trained AppointCove receptionist answers promptly in your salon's own name — no robotic menus or voicemail drop-offs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- US Client Trust & Operational Standards Band -->
+<section class="trust-strip-section" aria-label="US Business Trust Highlights">
+  <div class="container">
+    <div class="trust-strip-grid reveal">
+      <div class="trust-strip-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <strong>US Time-Zone Aligned</strong>
+          <span>EST · CST · MST · PST Coverage</span>
+        </div>
+      </div>
+      <div class="trust-strip-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <strong>NDA-Ready Privacy</strong>
+          <span>Authorized Calendar Access Only</span>
+        </div>
+      </div>
+      <div class="trust-strip-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div>
+          <strong>100% Human Specialists</strong>
+          <span>Warm, English-Fluent Support</span>
+        </div>
+      </div>
+      <div class="trust-strip-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div>
+          <strong>Flexible Terms</strong>
+          <span>No Long-Term Lock-In Contracts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- US Time Zones Live Analog & Digital Clocks -->
+<section class="us-clocks-section" aria-label="Live US Time Zone Clocks">
+  <div class="container">
+    <div class="us-clocks-head reveal">
+      <div>
+        <span class="eyebrow">Live US Coverage Clocks</span>
+        <h2>Aligned to Every US Salon Schedule.</h2>
+      </div>
+      <p class="us-clocks-sub">Real-time analog &amp; digital clocks with automatic Daylight Saving adjustment.</p>
+    </div>
+
+    <div class="us-clocks-grid" id="us-clocks-grid">
+      <!-- Eastern -->
+      <article class="clock-card reveal" data-tz="America/New_York" data-label="Eastern">
+        <div class="clock-card-top">
+          <span class="clock-zone-name">Eastern</span>
+          <span class="clock-tz-abbr" data-role="abbr">ET</span>
+        </div>
+        <div class="analog-clock" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="clock-svg">
+            <circle cx="60" cy="60" r="56" class="clock-bezel"/>
+            <circle cx="60" cy="60" r="51" class="clock-dial"/>
+            <g class="clock-ticks">
+              <line x1="60" y1="13" x2="60" y2="21" class="tick-major"/>
+              <line x1="107" y1="60" x2="99" y2="60" class="tick-major"/>
+              <line x1="60" y1="107" x2="60" y2="99" class="tick-major"/>
+              <line x1="13" y1="60" x2="21" y2="60" class="tick-major"/>
+              <line x1="83.5" y1="19.3" x2="80.5" y2="24.5" class="tick-minor"/>
+              <line x1="100.7" y1="36.5" x2="95.5" y2="39.5" class="tick-minor"/>
+              <line x1="100.7" y1="83.5" x2="95.5" y2="80.5" class="tick-minor"/>
+              <line x1="83.5" y1="100.7" x2="80.5" y2="95.5" class="tick-minor"/>
+              <line x1="36.5" y1="100.7" x2="39.5" y2="95.5" class="tick-minor"/>
+              <line x1="19.3" y1="83.5" x2="24.5" y2="80.5" class="tick-minor"/>
+              <line x1="19.3" y1="36.5" x2="24.5" y2="39.5" class="tick-minor"/>
+              <line x1="36.5" y1="19.3" x2="39.5" y2="24.5" class="tick-minor"/>
+            </g>
+            <line x1="60" y1="60" x2="60" y2="33" class="hand hand-hour" data-role="hour"/>
+            <line x1="60" y1="60" x2="60" y2="22" class="hand hand-minute" data-role="minute"/>
+            <line x1="60" y1="68" x2="60" y2="18" class="hand hand-second" data-role="second"/>
+            <circle cx="60" cy="60" r="3.4" class="clock-pin"/>
+          </svg>
+        </div>
+        <div class="digital-clock" data-role="digital">--:--:-- --</div>
+        <div class="clock-date" data-role="date">—</div>
+        <div class="clock-meta">
+          <span class="clock-cities">New York · Miami</span>
+          <span class="clock-status" data-role="status">—</span>
+        </div>
+      </article>
+
+      <!-- Central -->
+      <article class="clock-card reveal" data-tz="America/Chicago" data-label="Central">
+        <div class="clock-card-top">
+          <span class="clock-zone-name">Central</span>
+          <span class="clock-tz-abbr" data-role="abbr">CT</span>
+        </div>
+        <div class="analog-clock" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="clock-svg">
+            <circle cx="60" cy="60" r="56" class="clock-bezel"/>
+            <circle cx="60" cy="60" r="51" class="clock-dial"/>
+            <g class="clock-ticks">
+              <line x1="60" y1="13" x2="60" y2="21" class="tick-major"/>
+              <line x1="107" y1="60" x2="99" y2="60" class="tick-major"/>
+              <line x1="60" y1="107" x2="60" y2="99" class="tick-major"/>
+              <line x1="13" y1="60" x2="21" y2="60" class="tick-major"/>
+              <line x1="83.5" y1="19.3" x2="80.5" y2="24.5" class="tick-minor"/>
+              <line x1="100.7" y1="36.5" x2="95.5" y2="39.5" class="tick-minor"/>
+              <line x1="100.7" y1="83.5" x2="95.5" y2="80.5" class="tick-minor"/>
+              <line x1="83.5" y1="100.7" x2="80.5" y2="95.5" class="tick-minor"/>
+              <line x1="36.5" y1="100.7" x2="39.5" y2="95.5" class="tick-minor"/>
+              <line x1="19.3" y1="83.5" x2="24.5" y2="80.5" class="tick-minor"/>
+              <line x1="19.3" y1="36.5" x2="24.5" y2="39.5" class="tick-minor"/>
+              <line x1="36.5" y1="19.3" x2="39.5" y2="24.5" class="tick-minor"/>
+            </g>
+            <line x1="60" y1="60" x2="60" y2="33" class="hand hand-hour" data-role="hour"/>
+            <line x1="60" y1="60" x2="60" y2="22" class="hand hand-minute" data-role="minute"/>
+            <line x1="60" y1="68" x2="60" y2="18" class="hand hand-second" data-role="second"/>
+            <circle cx="60" cy="60" r="3.4" class="clock-pin"/>
+          </svg>
+        </div>
+        <div class="digital-clock" data-role="digital">--:--:-- --</div>
+        <div class="clock-date" data-role="date">—</div>
+        <div class="clock-meta">
+          <span class="clock-cities">Chicago · Dallas</span>
+          <span class="clock-status" data-role="status">—</span>
+        </div>
+      </article>
+
+      <!-- Mountain -->
+      <article class="clock-card reveal" data-tz="America/Denver" data-label="Mountain">
+        <div class="clock-card-top">
+          <span class="clock-zone-name">Mountain</span>
+          <span class="clock-tz-abbr" data-role="abbr">MT</span>
+        </div>
+        <div class="analog-clock" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="clock-svg">
+            <circle cx="60" cy="60" r="56" class="clock-bezel"/>
+            <circle cx="60" cy="60" r="51" class="clock-dial"/>
+            <g class="clock-ticks">
+              <line x1="60" y1="13" x2="60" y2="21" class="tick-major"/>
+              <line x1="107" y1="60" x2="99" y2="60" class="tick-major"/>
+              <line x1="60" y1="107" x2="60" y2="99" class="tick-major"/>
+              <line x1="13" y1="60" x2="21" y2="60" class="tick-major"/>
+              <line x1="83.5" y1="19.3" x2="80.5" y2="24.5" class="tick-minor"/>
+              <line x1="100.7" y1="36.5" x2="95.5" y2="39.5" class="tick-minor"/>
+              <line x1="100.7" y1="83.5" x2="95.5" y2="80.5" class="tick-minor"/>
+              <line x1="83.5" y1="100.7" x2="80.5" y2="95.5" class="tick-minor"/>
+              <line x1="36.5" y1="100.7" x2="39.5" y2="95.5" class="tick-minor"/>
+              <line x1="19.3" y1="83.5" x2="24.5" y2="80.5" class="tick-minor"/>
+              <line x1="19.3" y1="36.5" x2="24.5" y2="39.5" class="tick-minor"/>
+              <line x1="36.5" y1="19.3" x2="39.5" y2="24.5" class="tick-minor"/>
+            </g>
+            <line x1="60" y1="60" x2="60" y2="33" class="hand hand-hour" data-role="hour"/>
+            <line x1="60" y1="60" x2="60" y2="22" class="hand hand-minute" data-role="minute"/>
+            <line x1="60" y1="68" x2="60" y2="18" class="hand hand-second" data-role="second"/>
+            <circle cx="60" cy="60" r="3.4" class="clock-pin"/>
+          </svg>
+        </div>
+        <div class="digital-clock" data-role="digital">--:--:-- --</div>
+        <div class="clock-date" data-role="date">—</div>
+        <div class="clock-meta">
+          <span class="clock-cities">Denver · Salt Lake</span>
+          <span class="clock-status" data-role="status">—</span>
+        </div>
+      </article>
+
+      <!-- Pacific -->
+      <article class="clock-card reveal" data-tz="America/Los_Angeles" data-label="Pacific">
+        <div class="clock-card-top">
+          <span class="clock-zone-name">Pacific</span>
+          <span class="clock-tz-abbr" data-role="abbr">PT</span>
+        </div>
+        <div class="analog-clock" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="clock-svg">
+            <circle cx="60" cy="60" r="56" class="clock-bezel"/>
+            <circle cx="60" cy="60" r="51" class="clock-dial"/>
+            <g class="clock-ticks">
+              <line x1="60" y1="13" x2="60" y2="21" class="tick-major"/>
+              <line x1="107" y1="60" x2="99" y2="60" class="tick-major"/>
+              <line x1="60" y1="107" x2="60" y2="99" class="tick-major"/>
+              <line x1="13" y1="60" x2="21" y2="60" class="tick-major"/>
+              <line x1="83.5" y1="19.3" x2="80.5" y2="24.5" class="tick-minor"/>
+              <line x1="100.7" y1="36.5" x2="95.5" y2="39.5" class="tick-minor"/>
+              <line x1="100.7" y1="83.5" x2="95.5" y2="80.5" class="tick-minor"/>
+              <line x1="83.5" y1="100.7" x2="80.5" y2="95.5" class="tick-minor"/>
+              <line x1="36.5" y1="100.7" x2="39.5" y2="95.5" class="tick-minor"/>
+              <line x1="19.3" y1="83.5" x2="24.5" y2="80.5" class="tick-minor"/>
+              <line x1="19.3" y1="36.5" x2="24.5" y2="39.5" class="tick-minor"/>
+              <line x1="36.5" y1="19.3" x2="39.5" y2="24.5" class="tick-minor"/>
+            </g>
+            <line x1="60" y1="60" x2="60" y2="33" class="hand hand-hour" data-role="hour"/>
+            <line x1="60" y1="60" x2="60" y2="22" class="hand hand-minute" data-role="minute"/>
+            <line x1="60" y1="68" x2="60" y2="18" class="hand hand-second" data-role="second"/>
+            <circle cx="60" cy="60" r="3.4" class="clock-pin"/>
+          </svg>
+        </div>
+        <div class="digital-clock" data-role="digital">--:--:-- --</div>
+        <div class="clock-date" data-role="date">—</div>
+        <div class="clock-meta">
+          <span class="clock-cities">Los Angeles · Seattle</span>
+          <span class="clock-status" data-role="status">—</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Security, Privacy & Hospitality Standards -->
+<section class="section section-ivory trust-pillars-section">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="eyebrow">Built for US Salon &amp; Spa Trust</span>
+      <h2>Enterprise Discipline. Boutique Hospitality.</h2>
+      <div class="divider"></div>
+      <p class="lead">
+        Handing over your client calls is a big decision. Every AppointCove workflow is built around confidentiality, brand consistency, and clear accountability.
+      </p>
+    </div>
+
+    <div class="trust-pillars-grid">
+      <article class="trust-pillar-card reveal">
+        <span class="trust-pillar-tag">01 · Confidentiality</span>
+        <h3>Strict Privacy &amp; Access Controls</h3>
+        <p>
+          Specialists work only within the authorized permissions you grant on your booking platform, guided by written confidentiality expectations and clear escalation rules.
+        </p>
+      </article>
+      <article class="trust-pillar-card reveal">
+        <span class="trust-pillar-tag">02 · Brand Continuity</span>
+        <h3>Trained on Your Salon's Exact Voice</h3>
+        <p>
+          Before answering a single call, we document your greeting, service menu, pricing notes, cancellation policy, and VIP preferences so callers experience seamless care.
+        </p>
+      </article>
+      <article class="trust-pillar-card reveal">
+        <span class="trust-pillar-tag">03 · Zero Bots</span>
+        <h3>Real Human Hospitality Every Ring</h3>
+        <p>
+          Luxury clients notice automated phone trees immediately. Every call is answered personally with patience, warmth, and sound judgment — never scripted AI voice bots.
+        </p>
+      </article>
+      <article class="trust-pillar-card reveal">
+        <span class="trust-pillar-tag">04 · Accountability</span>
+        <h3>Transparent Summaries &amp; Follow-Ups</h3>
+        <p>
+          Stay effortlessly informed with clear notes on bookings, reschedules, missed callbacks, and client questions that need your team's personal approval.
+        </p>
+      </article>
+    </div>
+
+    <div class="trust-assurance-bar reveal">
+      <div class="trust-assurance-copy">
+        <strong>Start With a Free, No-Obligation Workflow Consultation.</strong>
+        <span>We review your call volume, booking software, and coverage hours before quoting — transparent scope, zero hidden fees, direct communication via <a href="mailto:{{ SITE_EMAIL }}">{{ SITE_EMAIL }}</a>.</span>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Schedule Free Review</a>
     </div>
   </div>
 </section>
@@ -43,7 +421,7 @@
 <section class="section section-white">
   <div class="container split-grid">
     <div class="media-frame reveal" style="aspect-ratio: 4 / 3;">
-      <img src="{% static 'images/spa-lounge.jpg' %}" alt="Serene day spa lounge with beige linen curtains and travertine table">
+      <img src="{% static 'images/spa-lounge.jpg' %}" alt="Serene day spa lounge with beige linen curtains and travertine table" loading="lazy" decoding="async">
     </div>
 
     <div class="reveal">
@@ -64,7 +442,7 @@
       </ul>
 
       <p class="closing-statement">
-        "AppointBridge helps your business stay connected with customers, even when your team is busy."
+        "AppointCove helps your business stay connected with customers, even when your team is busy."
       </p>
     </div>
   </div>
@@ -113,20 +491,6 @@
       {% endfor %}
     </div>
 
-    <div class="ai-spotlight reveal">
-      <div class="ai-spotlight-copy">
-        <span class="eyebrow">Optional Add-On</span>
-        <h3>AI Voice Receptionist for After-Hours Support.</h3>
-        <p>
-          Never leave evening or weekend callers at a dead end. Our optional AI voice receptionist answers calls outside business hours using your approved greeting, captures booking requests, shares hours and pricing, and sends a clean summary for our human team to follow up the next morning.
-        </p>
-      </div>
-      <div class="ai-spotlight-action" style="display:flex; gap:12px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-champagne" data-open-voice-ai>Try Live AI Voice Demo</button>
-        <a href="{% url 'contact' %}?package=premium" class="btn btn-outline-light">Ask About After-Hours AI</a>
-      </div>
-    </div>
-
     <div style="text-align:center; margin-top:44px;">
       <a href="{% url 'services' %}" class="btn btn-outline">View Detailed Services</a>
     </div>
@@ -163,7 +527,7 @@
   </div>
 </section>
 
-<!-- Section 5: How AppointBridge Works -->
+<!-- Section 5: How AppointCove Works -->
 <section class="section section-charcoal" id="how-it-works">
   <div class="container">
     <div class="section-header centered reveal">
@@ -187,11 +551,11 @@
   </div>
 </section>
 
-<!-- Section 6: Why Choose AppointBridge -->
+<!-- Section 6: Why Choose AppointCove -->
 <section class="section section-white">
   <div class="container">
     <div class="section-header reveal">
-      <span class="eyebrow">Why AppointBridge</span>
+      <span class="eyebrow">Why AppointCove</span>
       <h2>More Than Just Answering Phone Calls.</h2>
       <div class="divider"></div>
       <p class="lead">
@@ -230,7 +594,7 @@
     </div>
 
     <p class="platform-note">
-      AppointBridge is not an official partner or affiliate of the platforms listed above. We work within your client's authorised booking workflow and access arrangements agreed during onboarding.
+      AppointCove is not an official partner or affiliate of the platforms listed above. We work within your client's authorised booking workflow and access arrangements agreed during onboarding.
     </p>
   </div>
 </section>
@@ -278,31 +642,31 @@
   </div>
 </section>
 
-<!-- Section 9: About AppointBridge -->
+<!-- Section 9: About AppointCove -->
 <section class="section section-ivory" id="about">
   <div class="container split-grid">
     <div class="about-copy reveal">
-      <span class="eyebrow">About AppointBridge</span>
+      <span class="eyebrow">About AppointCove</span>
       <h2>Helping Salons Build Better Customer Connections.</h2>
       <div class="divider"></div>
       <p>
-        AppointBridge was created to help salons and spas deliver a smoother customer experience through professional remote receptionist and appointment support.
+        AppointCove was created to help salons and spas deliver a smoother customer experience through professional remote receptionist and appointment support.
       </p>
       <p>
         We believe every customer interaction matters. From answering incoming calls to managing appointment requests and following up with customers, our goal is to help businesses stay organised, responsive and connected.
       </p>
       <p>
-        We work as an extension of your team, following your business procedures and communication standards. AppointBridge is remotely operated from India and serves salons and spas across the United States.
+        We work as an extension of your team, following your business procedures and communication standards. AppointCove provides dedicated remote reception support aligned directly to US salon and spa schedules across every time zone.
       </p>
 
       <div class="about-pillars">
         <div class="about-pillar">
-          <strong>Human-Led + AI After Hours</strong>
-          <span>Real receptionists by day, optional AI voice receptionist after hours.</span>
+          <strong>Human-Led Support</strong>
+          <span>Real receptionists on every call—no AI voice bots.</span>
         </div>
         <div class="about-pillar">
           <strong>Transparent Operations</strong>
-          <span>Remotely operated from India for US salon schedules.</span>
+          <span>Aligned to US business hours across EST, CST, MST &amp; PST.</span>
         </div>
       </div>
 

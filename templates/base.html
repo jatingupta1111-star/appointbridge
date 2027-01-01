@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}AppointBridge — Remote Receptionist & Appointment Support{% endblock %}</title>
+  <title>{% block title %}AppointCove — Remote Receptionist & Appointment Support{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Professional human-led remote receptionist and appointment management services for salons and spas across the United States.{% endblock %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{% url 'home' %}" class="brand-logo" aria-label="AppointBridge Home">
+      <a href="{% url 'home' %}" class="brand-logo" aria-label="AppointCove Home">
         <span class="brand-name">{{ SITE_NAME }}</span>
         <span class="brand-sub">{{ SITE_TAGLINE }}</span>
       </a>
@@ -66,7 +66,7 @@
             <span class="brand-sub">{{ SITE_TAGLINE }}</span>
           </a>
           <p>
-            Human-led remote receptionist and appointment support for salons and spas across the United States. Remotely operated from India.
+            Human-led remote receptionist and appointment support aligned to US salon &amp; spa schedules across every time zone.
           </p>
         </div>
 
@@ -118,63 +118,103 @@
     </div>
   </footer>
 
-  <!-- After-Hours AI Assistant Widget -->
-  <button id="voice-ai-fab" class="va-fab" type="button" aria-label="Open AI Assistant" aria-expanded="false">
-    <span class="va-pulse" aria-hidden="true"></span>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-      <line x1="12" y1="19" x2="12" y2="23"/>
-      <line x1="8" y1="23" x2="16" y2="23"/>
-    </svg>
-    <span>AI Assistant</span>
-  </button>
+  <!-- Floating Support Dock (Live Chat + Manual Email) -->
+  <div class="floating-support-dock" aria-label="Quick Contact Options">
+    <button
+      type="button"
+      class="floating-chat-btn"
+      id="open-live-chat-btn"
+      aria-label="Open live receptionist chat"
+      aria-controls="live-chat-drawer"
+      aria-expanded="false"
+      title="Chat with our reception desk"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-online-dot" aria-hidden="true"></span>
+      <span class="floating-email-tooltip">Live Chat</span>
+    </button>
 
-  <section id="voice-ai-widget" class="va-panel" aria-hidden="true" aria-label="AppointBridge AI Assistant" data-state="idle">
-    <header class="va-header">
-      <div>
-        <span class="va-eyebrow">After-Hours Support</span>
-        <h3 class="va-title">AI Assistant</h3>
-        <p id="voice-ai-status" class="va-status">Ready &mdash; tap mic or type</p>
-      </div>
-      <button id="voice-ai-close" class="va-close" type="button" aria-label="Close AI Assistant">&times;</button>
-    </header>
+    <a
+      href="mailto:{{ SITE_EMAIL }}?subject=Enquiry%20from%20AppointCove%20Website"
+      class="floating-email-btn"
+      aria-label="Email AppointCove at {{ SITE_EMAIL }}"
+      title="Email us at {{ SITE_EMAIL }}"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+        <path d="M22 6l-10 7L2 6"></path>
+      </svg>
+      <span class="floating-email-tooltip">Email Us</span>
+    </a>
+  </div>
 
-    <div class="va-controls">
-      <button id="voice-ai-mic" class="va-mic-btn" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-        </svg>
-        <span>Tap to Speak</span>
-      </button>
-      <button id="voice-ai-mute" class="va-chip-btn" type="button">Voice On</button>
-      <button id="voice-ai-save-toggle" class="va-chip-btn" type="button">Save Call Summary</button>
-    </div>
-
-    <div id="voice-ai-transcript" class="va-transcript" aria-live="polite"></div>
-
-    <div id="voice-ai-save-panel" class="va-save-panel">
-      <form id="voice-ai-save-form">
-        <div class="va-save-grid">
-          <input type="text" name="caller_name" placeholder="Your name" required>
-          <input type="text" name="business_name" placeholder="Salon / spa name">
-          <input type="tel" name="phone" placeholder="Phone number">
-          <input type="email" name="email" placeholder="Email address">
+  <!-- Branded Live Reception Desk Chat Drawer (Ready for Tawk.to / Crisp live handoff) -->
+  <aside class="live-chat-drawer" id="live-chat-drawer" aria-label="AppointCove Live Reception Desk Chat" aria-hidden="true">
+    <div class="chat-drawer-head">
+      <div class="chat-head-profile">
+        <img src="{% static 'images/concierge-idle.jpg' %}" alt="AppointCove receptionist" class="chat-head-avatar" loading="lazy" decoding="async">
+        <div>
+          <strong>AppointCove Desk</strong>
+          <span><i class="chat-status-dot"></i> Live Human Support · US Hours</span>
         </div>
-        <button type="submit" class="btn btn-champagne btn-sm btn-block">Send for Morning Follow-Up</button>
-        <p id="voice-ai-save-status" class="va-save-status"></p>
-      </form>
+      </div>
+      <button type="button" class="chat-close-btn" id="close-live-chat-btn" aria-label="Close live chat">&times;</button>
     </div>
 
-    <form id="voice-ai-text-form" class="va-input-row">
-      {% csrf_token %}
-      <input id="voice-ai-input" type="text" placeholder="Or type a question for AI Assistant..." autocomplete="off">
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
-    </form>
-  </section>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-bubble chat-bubble-agent">
+        Welcome to AppointCove. I can help answer quick questions about remote receptionist coverage, pricing, or booking a live video walkthrough with our team.
+      </div>
+      <div class="chat-quick-actions">
+        <button type="button" class="chat-chip" data-chat-prompt="Tell me about your packages">Packages &amp; Pricing</button>
+        <button type="button" class="chat-chip" data-chat-prompt="Which booking software do you support?">Booking Software</button>
+        <button type="button" class="chat-chip" data-chat-action="video">Meet Live on Video</button>
+      </div>
+    </div>
 
-  <script src="{% static 'js/main.js' %}"></script>
-  <script src="{% static 'js/voice_receptionist.js' %}"></script>
+    <form class="chat-input-row" id="chat-form">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Write a message..." autocomplete="off" required>
+      <button type="submit" class="chat-send-btn" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Live Video Consultation / Virtual Reception Desk Modal -->
+  <div class="video-modal-backdrop" id="live-video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-modal-card">
+      <button type="button" class="video-modal-close" id="close-video-modal-btn" aria-label="Close live video desk">&times;</button>
+      <div class="video-modal-grid">
+        <div class="video-modal-preview">
+          <img src="{% static 'images/concierge-idle.jpg' %}" alt="AppointCove virtual reception desk specialist" loading="lazy" decoding="async">
+          <span class="video-modal-badge"><i class="live-status-dot"></i> Virtual Reception Desk</span>
+        </div>
+        <div class="video-modal-body">
+          <span class="eyebrow">Face-to-Face Walkthrough</span>
+          <h3 id="video-modal-title">Meet a Receptionist Live.</h3>
+          <p>
+            Speak directly with our team on a quick video call to walk through your salon's call flow, booking platform, and preferred US coverage hours.
+          </p>
+          <div class="video-modal-actions">
+            <a href="{% url 'contact' %}?tab=consultation" class="btn btn-primary btn-block">Book Live Video Call (Zoom / Meet)</a>
+            <a href="mailto:{{ SITE_EMAIL }}?subject=Live%20Video%20Receptionist%20Demo%20Request" class="btn btn-outline btn-block">Email {{ SITE_EMAIL }} for Instant Link</a>
+          </div>
+          <p class="video-modal-note">Aligned to EST, CST, MST &amp; PST · No obligation · 100% human-led support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Live Agent Widget Hook: paste your free Tawk.to or Crisp script below when ready -->
+  <script>
+    window.APPOINTCOVE_LIVE_CHAT_CONFIG = {
+      email: "{{ SITE_EMAIL }}",
+      liveVideoBookingUrl: "{% url 'contact' %}?tab=consultation"
+    };
+  </script>
+
+  <script src="{% static 'js/main.js' %}" defer></script>
 </body>
 </html>
