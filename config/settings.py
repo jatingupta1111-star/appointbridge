@@ -1,4 +1,4 @@
-"""Django settings for AppointBridge."""
+"""Django settings for AppointCove."""
 import os
 from pathlib import Path
 
@@ -10,7 +10,7 @@ load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY",
-    "django-insecure-appointbridge-dev-key-change-in-production",
+    "django-insecure-appointcove-dev-key-change-in-production",
 )
 
 DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
@@ -19,7 +19,7 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,.onrender.com,.railway.app,appointbridge.com,www.appointbridge.com,myappointbridge.com,www.myappointbridge.com",
+        "localhost,127.0.0.1,.onrender.com,.railway.app,appointcove.com,www.appointcove.com,myappointcove.com,www.myappointcove.com",
     ).split(",")
     if host.strip()
 ]
@@ -33,7 +33,7 @@ CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         "DJANGO_CSRF_TRUSTED_ORIGINS",
-        "https://*.onrender.com,https://*.railway.app,https://appointbridge.com,https://www.appointbridge.com,https://myappointbridge.com,https://www.myappointbridge.com",
+        "https://*.onrender.com,https://*.railway.app,https://appointcove.com,https://www.appointcove.com,https://myappointcove.com,https://www.myappointcove.com",
     ).split(",")
     if origin.strip()
 ]
@@ -99,7 +99,7 @@ elif DB_ENGINE == "django.db.backends.postgresql":
     DATABASES = {
         "default": {
             "ENGINE": DB_ENGINE,
-            "NAME": os.getenv("DB_NAME", "appointbridge"),
+            "NAME": os.getenv("DB_NAME", "appointcove"),
             "USER": os.getenv("DB_USER", "postgres"),
             "PASSWORD": os.getenv("DB_PASSWORD", ""),
             "HOST": os.getenv("DB_HOST", "localhost"),
@@ -151,7 +151,9 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
-# Email configuration (console backend in local dev)
+# Email configuration (uses Resend API when RESEND_API_KEY is set;
+# otherwise falls back to EMAIL_BACKEND — console in local dev)
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
@@ -161,11 +163,14 @@ EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() in ("true", "1", "yes
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_TIMEOUT = int(os.getenv("EMAIL_TIMEOUT", "8"))
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "appointbridge.support@gmail.com")
-NOTIFICATION_EMAIL = os.getenv("NOTIFICATION_EMAIL", "appointbridge.support@gmail.com")
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL", "AppointCove <hello@appointcove.com>"
+)
+NOTIFICATION_EMAIL = os.getenv("NOTIFICATION_EMAIL", "hello@appointcove.com")
 
 # Site metadata
-SITE_NAME = "AppointBridge"
+SITE_NAME = "AppointCove"
 SITE_TAGLINE = "Reception & Appointment Support"
-SITE_EMAIL = os.getenv("SITE_EMAIL", "appointbridge.support@gmail.com")
+SITE_URL = os.getenv("SITE_URL", "https://appointcove.com").rstrip("/")
+SITE_EMAIL = os.getenv("SITE_EMAIL", "hello@appointcove.com")
 SITE_PHONE = os.getenv("SITE_PHONE", "+1 (800) 555-0194")

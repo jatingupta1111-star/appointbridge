@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
 
-admin.site.site_header = "AppointBridge Administration"
-admin.site.site_title = "AppointBridge Admin"
+admin.site.site_header = "AppointCove Administration"
+admin.site.site_title = "AppointCove Admin"
 admin.site.index_title = "Enquiries, Consultations & Operations"
 
 urlpatterns = [
